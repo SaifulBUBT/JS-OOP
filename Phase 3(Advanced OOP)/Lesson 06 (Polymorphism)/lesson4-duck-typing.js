@@ -102,10 +102,10 @@ function saveFile(storage, file) {
 }
 
 
-const invalidStorage = {
-    name: 'Invalid Storage',
-    type: 'unknown'
-};
+// const invalidStorage = {
+//     name: 'Invalid Storage',
+//     type: 'unknown'
+// };
 
 const local = new LocalStorage();
 const cloud = new CloudStorage();
@@ -114,4 +114,4 @@ const cloud = new CloudStorage();
 
 saveFile(local, 'document.pdf');
 saveFile(cloud, 'document.doc');
-saveFile(invalidStorage, 'invalid.jpg')
+// saveFile(invalidStorage, 'invalid.jpg')

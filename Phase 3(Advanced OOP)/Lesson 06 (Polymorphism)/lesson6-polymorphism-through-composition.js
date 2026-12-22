@@ -96,7 +96,7 @@ class PaymentProcessor {
             typeof paymentService.pay !== "function"
         ) {
             throw new Error(
-                "Invalid Notification Service: send() method required"
+                "Invalid Payment Service: pay() method required"
             );
         }
 
@@ -104,7 +104,11 @@ class PaymentProcessor {
     }
 
     process(amount) {
-        this.paymentService.pay(amount)
+        if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
+            throw new Error("Invalid payment amount");
+        }
+
+        return this.paymentService.pay(amount);
     }
 }
 
@@ -112,18 +116,12 @@ const bkash = new BkashPayment();
 const nagad = new NagadPayment();
 const card = new CardPayment();
 
-const bkashPayment = new PaymentProcessor(bkash);
-const nagadPayment = new PaymentProcessor(nagad);
-const cardPayment = new PaymentProcessor(card);
 
-bkashPayment.process(1000);
-nagadPayment.process(2000);
-cardPayment.process(3000);
+const processor = new PaymentProcessor(bkash);
+processor.process(5000);
 
-//
-const cardP = new PaymentProcessor(new CardPayment());
-cardP.process(5000)
+processor.setPaymentMethod(nagad);
+processor.process(2000);
 
-// Change service
-cardP.setPaymentMethod(new NagadPayment())
-cardP.process(6000)
+processor.setPaymentMethod(card);
+processor.process(10000)
